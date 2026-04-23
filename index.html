@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Math – Multiplication Tables</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-bubbles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="wrapper">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo-icon">🧮</div>
+      <h1 class="title">Voice<span>Math</span></h1>
+      <p class="subtitle" id="subtitle">Multiplication Tables · Speak Your Answer!</p>
+    </header>
+
+    <!-- SETTINGS BAR -->
+    <section class="settings-bar" id="settingsBar">
+
+      <!-- Language picker -->
+      <div class="setting-group lang-group">
+        <button class="lang-btn active" id="btnLangEN" data-lang="en">🇬🇧 English</button>
+        <button class="lang-btn"        id="btnLangPT" data-lang="pt">🇵🇹 Português</button>
+      </div>
+
+      <div class="setting-group">
+        <label for="difficulty" id="labelDifficulty">Difficulty</label>
+        <select id="difficulty">
+          <option value="5"  id="optEasy">Easy (1–5)</option>
+          <option value="10" id="optMedium" selected>Medium (1–10)</option>
+          <option value="12" id="optHard">Hard (1–12)</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label for="timerSetting" id="labelTimer">Time limit</label>
+        <select id="timerSetting">
+          <option value="0"  id="optNoLimit">No limit</option>
+          <option value="5"  id="opt5s" selected>5 seconds</option>
+          <option value="10" id="opt10s">10 seconds</option>
+          <option value="15" id="opt15s">15 seconds</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- SCORE BAR -->
+    <div class="score-bar" id="scoreBar">
+      <div class="score-item">
+        <span class="score-label" id="labelScore">Score</span>
+        <span class="score-value" id="score">0</span>
+      </div>
+      <div class="progress-dots" id="progressDots"></div>
+      <div class="score-item">
+        <span class="score-label" id="labelQuestion">Question</span>
+        <span class="score-value" id="questionNum">0/5</span>
+      </div>
+    </div>
+
+    <!-- MAIN CARD -->
+    <main class="card" id="mainCard">
+
+      <!-- START SCREEN -->
+      <div class="screen active" id="screenStart">
+        <div class="start-emoji">🎙️</div>
+        <h2 id="startTitle">Ready to play?</h2>
+        <p id="startDesc">You'll be asked <strong>5 multiplication questions</strong>.<br>Say your answer out loud when prompted.</p>
+        <ul class="tip-list">
+          <li id="tip1">🔊 Make sure your volume is on</li>
+          <li id="tip2">🎤 Allow microphone access when asked</li>
+          <li id="tip3">🌐 Works best in <strong>Google Chrome</strong></li>
+        </ul>
+        <button class="btn btn-primary" id="btnStart">Start Game</button>
+      </div>
+
+      <!-- QUESTION SCREEN -->
+      <div class="screen" id="screenQuestion">
+        <div class="timer-ring" id="timerRing">
+          <svg viewBox="0 0 100 100">
+            <circle class="ring-bg"   cx="50" cy="50" r="44"/>
+            <circle class="ring-fill" id="ringFill" cx="50" cy="50" r="44"/>
+          </svg>
+          <span class="timer-text" id="timerText">5</span>
+        </div>
+
+        <div class="question-label" id="questionLabel">What is</div>
+        <div class="question-text"  id="questionText">? × ?</div>
+
+        <div class="answer-box" id="answerBox">
+          <span class="answer-placeholder" id="answerPlaceholder">👆 Press the mic button</span>
+          <span class="answer-heard"       id="answerHeard"></span>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-secondary" id="btnRepeat">🔁 <span id="btnRepeatLabel">Repeat</span></button>
+          <button class="btn btn-primary btn-mic" id="btnVoice">
+            <span class="mic-icon">🎤</span> <span id="btnVoiceLabel">Answer by Voice</span>
+          </button>
+        </div>
+
+        <div class="feedback" id="feedback"></div>
+      </div>
+
+      <!-- RESULT SCREEN -->
+      <div class="screen" id="screenResult">
+        <div class="result-emoji" id="resultEmoji">🏆</div>
+        <h2 id="resultTitle">Game Over!</h2>
+        <p class="result-score" id="resultScoreText">
+          You scored <strong id="finalScore">0</strong> out of <strong>5</strong>
+        </p>
+        <div class="result-stars" id="resultStars"></div>
+        <p class="result-msg" id="resultMsg"></p>
+        <button class="btn btn-primary" id="btnRestart">Play Again</button>
+      </div>
+
+    </main>
+
+    <!-- INSTRUCTIONS -->
+    <section class="instructions" id="instructions">
+      <h3>📖 How to Run / Como Jogar</h3>
+      <ol>
+        <li>Download the three files: <code>index.html</code>, <code>style.css</code>, <code>script.js</code></li>
+        <li>Open <code>index.html</code> in <strong>Google Chrome</strong></li>
+        <li>Allow microphone access when prompted</li>
+        <li>Choose your language, then click <em>Start Game</em>!</li>
+      </ol>
+      <h3>⚠️ Microphone / Microfone</h3>
+      <ul>
+        <li>Chrome may require <strong>HTTPS or localhost</strong> for the microphone.</li>
+        <li>If the mic fails, check Chrome's address bar and allow the permission manually.</li>
+        <li>Speak <strong>clearly</strong> at a <strong>normal pace</strong>. You can say digits ("56") or words ("fifty six" / "cinquenta e seis").</li>
+      </ul>
+      <h3>💡 Ideas for Students</h3>
+      <ul>
+        <li>➕ Add division, addition or subtraction modes</li>
+        <li>🏅 Save high scores with <code>localStorage</code></li>
+        <li>👥 Multiplayer turn-based mode</li>
+        <li>🌍 Add more languages (Spanish, French…)</li>
+        <li>📱 Convert to a Progressive Web App (PWA)</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      Built with 🎙️ Web Speech API · Vanilla HTML / CSS / JS
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
